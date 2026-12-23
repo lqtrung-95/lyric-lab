@@ -72,7 +72,7 @@ export function SavedDrillsGame() {
             {missed.length > 0 && (
               <>
                 <p className="mt-space-sm text-body-md text-on-surface-variant">Ôn lại các từ này:</p>
-                <ul className="mt-1 flex flex-wrap justify-center gap-2">{[...new Map(missed.map((m) => [m.cardKey, m])).values()].map((m) => <li key={m.cardKey}><Link href={`/dictionary/${encodeURIComponent(m.term)}`} lang="zh-Hans" className="inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-surface-container px-4 font-serif text-lg font-bold">{m.term}</Link></li>)}</ul>
+                <ul className="mt-1 flex flex-wrap justify-center gap-2">{[...new Map(missed.map((m) => [m.cardKey, m])).values()].map((m) => <li key={m.cardKey}><Link prefetch={false} href={`/dictionary/${encodeURIComponent(m.term)}`} lang="zh-Hans" className="inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-surface-container px-4 font-serif text-lg font-bold">{m.term}</Link></li>)}</ul>
               </>
             )}
             <button type="button" onClick={start} className="btn-3d btn-3d-primary mt-space-md min-h-12 px-6 font-extrabold">Bộ bài mới</button>

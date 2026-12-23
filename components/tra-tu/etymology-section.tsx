@@ -7,7 +7,7 @@ import { wordHref } from "./word-result-row";
 
 function Part({ c }: { c: ComponentRef }) {
   return (
-    <Link href={wordHref(c.char)} className="inline-flex min-h-11 items-center gap-1 rounded-full border-2 border-ink bg-surface-container-lowest px-3 hover:bg-surface-container-low">
+    <Link prefetch={false} href={wordHref(c.char)} className="inline-flex min-h-11 items-center gap-1 rounded-full border-2 border-ink bg-surface-container-lowest px-3 hover:bg-surface-container-low">
       <span lang="zh-Hans" className="font-serif text-xl font-bold">{c.char}</span>{c.sinoViet && <span className="text-label-md text-on-surface-variant">{c.sinoViet}</span>}
     </Link>
   );

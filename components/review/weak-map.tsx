@@ -89,7 +89,7 @@ export function WeakMap() {
       {(courseTerms?.length ?? 0) > 0 && (
         <section aria-labelledby="weak-course" className={card}>
           <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="weak-course" className="text-headline-sm font-extrabold">Từ hay sai ở lộ trình HSK</h2><Link href="/courses" className={`${pill} bg-surface-container`}>Về lộ trình</Link></div>
-          <ul className="flex flex-wrap gap-2">{courseTerms!.slice(0, 20).map((t) => <li key={t}><Link href={`/dictionary/${encodeURIComponent(t)}`} lang="zh-Hans" className={`${pill} bg-surface-container font-serif text-lg`}>{t}</Link></li>)}</ul>
+          <ul className="flex flex-wrap gap-2">{courseTerms!.slice(0, 20).map((t) => <li key={t}><Link prefetch={false} href={`/dictionary/${encodeURIComponent(t)}`} lang="zh-Hans" className={`${pill} bg-surface-container font-serif text-lg`}>{t}</Link></li>)}</ul>
         </section>
       )}
     </div>

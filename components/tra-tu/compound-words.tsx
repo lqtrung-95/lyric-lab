@@ -45,7 +45,7 @@ export function CompoundWords({ term, forms, words }: { term: string; forms: str
       <ul className="grid gap-2 sm:grid-cols-2">
         {shown.map((w, i) => (
           <li key={w.simplified}>
-            <Link href={wordHref(w.simplified)} aria-current={playing === i ? "true" : undefined}
+            <Link prefetch={false} href={wordHref(w.simplified)} aria-current={playing === i ? "true" : undefined}
               className={`flex min-h-14 flex-col rounded-2xl border border-outline-variant p-space-sm hover:bg-surface-container-low ${playing === i ? "bg-primary-container text-on-primary-container" : "bg-surface-container-low"}`}>
               <span className="flex items-baseline justify-between gap-2">
                 <span lang="zh-Hans" className="font-serif text-headline-md font-bold">
@@ -61,7 +61,7 @@ export function CompoundWords({ term, forms, words }: { term: string; forms: str
       </ul>
       <div className="flex flex-wrap gap-x-space-md">
         {words.length > FIRST_PAGE && <button type="button" onClick={() => setAll((v) => !v)} className="min-h-11 text-label-md font-extrabold text-primary hover:underline">{all ? "Thu gọn" : `Xem thêm ${words.length - FIRST_PAGE} từ`}</button>}
-        <Link href={`/dictionary?q=${encodeURIComponent(term)}`} className="inline-flex min-h-11 items-center text-label-md font-extrabold text-primary hover:underline">Xem mọi từ chứa “{term}”</Link>
+        <Link prefetch={false} href={`/dictionary?q=${encodeURIComponent(term)}`} className="inline-flex min-h-11 items-center text-label-md font-extrabold text-primary hover:underline">Xem mọi từ chứa “{term}”</Link>
       </div>
     </section>
   );

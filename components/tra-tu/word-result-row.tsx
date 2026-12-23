@@ -10,7 +10,7 @@ export function WordResultRow({ word, compact = false, onPick }: { word: WordRes
   const showTraditional = word.traditional !== word.simplified;
   return (
     <Link
-      href={wordHref(word.simplified)}
+      prefetch={false} href={wordHref(word.simplified)}
       onClick={onPick}
       className="flex min-h-14 items-start gap-space-sm rounded-xl px-space-sm py-2 hover:bg-surface-container-low focus-visible:bg-surface-container-low"
     >

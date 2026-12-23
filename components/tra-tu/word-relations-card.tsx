@@ -25,7 +25,7 @@ function Group({ title, tone, words }: { title: string; tone: "syn" | "ant"; wor
       <ul className="flex flex-wrap gap-2">
         {words.map((w) => (
           <li key={w.term}>
-            <Link href={wordHref(w.term)} className="flex min-h-11 flex-col rounded-2xl border-2 border-ink bg-surface-container-lowest px-3 py-1 hover:bg-surface-container-low">
+            <Link prefetch={false} href={wordHref(w.term)} className="flex min-h-11 flex-col rounded-2xl border-2 border-ink bg-surface-container-lowest px-3 py-1 hover:bg-surface-container-low">
               <span className="flex items-baseline gap-2"><span lang="zh-Hans" className="font-serif text-headline-sm font-bold">{w.term}</span><span className="text-label-md text-primary">{w.pinyin}</span></span>
               {w.meaning && <span className="max-w-[16rem] truncate text-label-sm text-on-surface-variant">{w.meaning}</span>}
             </Link>

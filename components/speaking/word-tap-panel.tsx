@@ -66,7 +66,7 @@ export function WordTapPanel({ term, onLooked, onClose }: { term: string; onLook
             <Icon name={saved ? "check_circle" : "bookmark_add"} size={20} filled={saved} />{saved ? "Đã lưu thẻ ôn" : "Lưu thẻ ôn"}
           </button>
         )}
-        <Link href={`/dictionary/${encodeURIComponent(term)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full px-3 text-label-md font-bold underline">Xem chi tiết</Link>
+        <Link prefetch={false} href={`/dictionary/${encodeURIComponent(term)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full px-3 text-label-md font-bold underline">Xem chi tiết</Link>
       </div>
       {state.status === "ok" && state.item && !state.item.videoId && <p className="mt-1 text-body-sm text-on-surface-variant">Từ này chưa có câu thật trong kho video nên thẻ ôn chỉ có chữ, pinyin và nghĩa, chưa nghe lại được đoạn nguồn.</p>}
       {state.status === "ok" && !state.item && !saved && <p className="mt-1 text-body-sm text-on-surface-variant">Từ này chưa có nghĩa trong từ điển nên chưa lưu được thẻ.</p>}
