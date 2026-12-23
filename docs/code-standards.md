@@ -61,6 +61,7 @@ Bổ sung cho [`CLAUDE.md`](../CLAUDE.md) (quy tắc bắt buộc) và `~/.claud
 ## Trang động công khai và bot
 
 - Trang động nặng, công khai, tự dẫn sang nhiều trang cùng loại (vd. `/dictionary/[term]`) phải vào `disallow` của `app/robots.ts`; `noindex` một mình không đủ vì bot vẫn tải trang và đi theo liên kết, ăn hạn mức Fluid Active CPU của Hobby. Trang có câu lấy từ bài hát lại càng không để bot đi qua.
+- `robots.txt` chỉ là đề nghị: trang như vậy chặn thêm ở `proxy.ts` bằng `isCrawler`, và mọi `<Link>` sang nó đặt `prefetch={false}` (nhất là danh sách nhiều liên kết).
 
 ## Nguồn video (admin)
 

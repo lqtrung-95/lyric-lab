@@ -55,7 +55,7 @@ export function RadicalDetail({ entry: e, chars }: { entry: RadicalEntry; chars:
           <ul className="mt-space-sm grid grid-cols-2 gap-2 sm:grid-cols-3">
             {chars.map((c) => (
               <li key={c.char} className="flex items-start gap-2 rounded-2xl border-2 border-ink bg-surface-container-lowest p-2">
-                <Link href={`/dictionary/${encodeURIComponent(c.char)}`} className="flex min-h-11 min-w-0 flex-1 items-start gap-2">
+                <Link prefetch={false} href={`/dictionary/${encodeURIComponent(c.char)}`} className="flex min-h-11 min-w-0 flex-1 items-start gap-2">
                   <span lang="zh-Hans" className="font-serif text-[36px] leading-none">{c.char}</span>
                   <span className="min-w-0"><span className="block text-label-md font-bold text-primary">{c.pinyin ?? ""}</span><span className="line-clamp-2 text-label-sm text-on-surface-variant">{c.meaning ?? ""}</span></span>
                 </Link>

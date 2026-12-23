@@ -14,7 +14,7 @@ function Words({ title, words }: { title: string; words: SoundAlike[] }) {
       <ul className="flex flex-wrap gap-2">
         {words.map((w) => (
           <li key={w.simplified}>
-            <Link href={wordHref(w.simplified)} className={chip}>
+            <Link prefetch={false} href={wordHref(w.simplified)} className={chip}>
               <span className="flex items-baseline gap-2"><span lang="zh-Hans" className="font-serif text-headline-sm font-bold">{w.simplified}</span><span className="text-label-md text-primary">{w.pinyin}</span></span>
               <span className="max-w-[14rem] truncate text-label-sm text-on-surface-variant">{w.gloss ?? w.meaning}</span>
             </Link>
@@ -49,7 +49,7 @@ export function WordRelated({ same, otherTone, radical, radicalChars, char }: { 
           <ul className="flex flex-wrap gap-2">
             {sibs.map((c) => (
               <li key={c.char}>
-                <Link href={wordHref(c.char)} className={chip}>
+                <Link prefetch={false} href={wordHref(c.char)} className={chip}>
                   <span className="flex items-baseline gap-2"><span lang="zh-Hans" className="font-serif text-headline-sm font-bold">{c.char}</span><span className="text-label-md text-primary">{c.pinyin ?? ""}</span></span>
                   {c.meaning && <span className="max-w-[14rem] truncate text-label-sm text-on-surface-variant">{c.meaning}</span>}
                 </Link>

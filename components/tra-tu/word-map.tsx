@@ -24,7 +24,7 @@ export function WordMap({ term, groups }: { term: string; groups: MapGroup[] }) 
         <circle cx={center.x} cy={center.y} r="34" fill="var(--primary-container)" stroke="var(--outline)" strokeWidth="2" />
         <text x={center.x} y={center.y} textAnchor="middle" dominantBaseline="central" fontSize={[...term].length > 2 ? 18 : 28} fontWeight="800" fill="var(--on-primary-container)" lang="zh-Hans">{term}</text>
         {nodes.map((n) => (
-          <Link key={`${n.groupId}-${n.term}`} href={wordHref(n.term)} aria-label={`${n.term}, ${n.pinyin}${n.meaning ? `, ${n.meaning}` : ""}`}>
+          <Link key={`${n.groupId}-${n.term}`} prefetch={false} href={wordHref(n.term)} aria-label={`${n.term}, ${n.pinyin}${n.meaning ? `, ${n.meaning}` : ""}`}>
             <rect x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx={n.h / 2} fill="var(--surface-container-lowest)" stroke={COLORS[n.groupId]} strokeWidth="2.5" />
             <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={n.fontSize} fontWeight="700" fill="var(--on-surface)" lang="zh-Hans">{n.term}</text>
           </Link>
@@ -34,7 +34,7 @@ export function WordMap({ term, groups }: { term: string; groups: MapGroup[] }) 
         {map.groups.map((g) => (
           <li key={g.id}>
             <p className="font-bold">{g.label}</p>
-            <ul>{g.nodes.map((n) => <li key={n.term}><Link href={wordHref(n.term)} className="inline-flex min-h-11 items-center gap-2 hover:underline"><span lang="zh-Hans" className="font-serif text-lg font-bold">{n.term}</span><span className="text-primary">{n.pinyin}</span><span className="text-on-surface-variant">{n.meaning}</span></Link></li>)}</ul>
+            <ul>{g.nodes.map((n) => <li key={n.term}><Link prefetch={false} href={wordHref(n.term)} className="inline-flex min-h-11 items-center gap-2 hover:underline"><span lang="zh-Hans" className="font-serif text-lg font-bold">{n.term}</span><span className="text-primary">{n.pinyin}</span><span className="text-on-surface-variant">{n.meaning}</span></Link></li>)}</ul>
           </li>
         ))}
       </ul>
